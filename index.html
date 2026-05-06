@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Fulan & Fulani</title>
+    
+    <!-- Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --burgundy: #8B0000;
+            --cream: #FDFDFA;
+        }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--cream); color: #333; overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        .font-cursive { font-family: 'Great Vibes', cursive; }
+        
+        /* Background Luxury */
+        .bg-royal {
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), 
+                        url('https://drive.google.com/uc?export=view&id=1eyU9_RN5gzXDtsQ94XqAFr7W1P-rMLau');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .btn-royal {
+            background: linear-gradient(45deg, #8B0000, #D4AF37, #8B0000);
+            background-size: 200% auto;
+            color: white;
+            transition: 0.5s;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+        .btn-royal:hover { background-position: right center; transform: scale(1.05); }
+
+        .card-gold {
+            background: white;
+            border: 2px solid var(--gold);
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        .card-gold::after {
+            content: ''; position: absolute; top: 5px; left: 5px; right: 5px; bottom: 5px;
+            border: 1px solid var(--gold); pointer-events: none;
+        }
+
+        .music-btn {
+            position: fixed; bottom: 30px; right: 30px; z-index: 1000;
+            width: 50px; height: 50px; border-radius: 50%;
+            background: var(--gold); color: white;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        .petal { position: absolute; color: #fff; pointer-events: none; animation: fall linear infinite; z-index: 50; }
+        @keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Player (Lingsir Wengi Instrumental) -->
+    <audio id="bgMusic" loop>
+        <source src="https://raw.githubusercontent.com/afrizal423/statis-web/main/lingsir_wengi.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="music-btn hidden" id="musicControl" onclick="toggleMusic()">
+        <i id="musicIcon" class="fas fa-compact-disc fa-spin"></i>
+    </div>
+
+    <!-- COVER SECTION -->
+    <div id="cover" class="fixed inset-0 z-[9999] flex items-center justify-center text-center text-white bg-royal px-6">
+        <div data-aos="zoom-in" data-aos-duration="1500">
+            <p class="mb-6 opacity-80 uppercase tracking-[0.5em] text-sm">The Wedding of</p>
+            <h1 class="text-6xl md:text-8xl font-cursive text-gold mb-4">Fulan & Fulani</h1>
+            <div class="h-[2px] w-24 bg-gold mx-auto mb-6"></div>
+            <p class="text-xl md:text-2xl mb-10 tracking-widest uppercase">31 MEI 2026</p>
+            <button onclick="openInvitation()" class="btn-royal px-12 py-4 rounded-full font-bold tracking-widest uppercase text-sm">
+                Buka Undangan
+            </button>
+        </div>
+    </div>
+
+    <main id="main-content" class="hidden">
+        
+        <!-- PEMBUKA -->
+        <section class="py-20 px-6 text-center relative">
+            <div id="petal-container"></div>
+            <div class="max-w-3xl mx-auto" data-aos="fade-up">
+                <img src="https://www.transparentpng.com/download/gold-ornament/floral-gold-ornament-free-png-V4t87n.png" class="w-24 mx-auto mb-8 filter sepia" alt="ornament">
+                <p class="font-cursive text-4xl text-gold mb-6">Assalamu’alaikum Wr. Wb.</p>
+                <p class="italic text-gray-600 mb-8 px-4">
+                    "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu istri-istri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya..."[cite: 1]
+                </p>
+                <p class="font-bold text-burgundy tracking-widest">(QS. AR-RUM: 21)[cite: 1]</p>
+            </div>
+        </section>
+
+        <!-- PROFIL -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-6 grid md:grid-cols-2 gap-16">
+                <div class="text-center" data-aos="fade-right">
+                    <img src="https://drive.google.com/uc?export=view&id=1akJwjhLp8jPU_z93vsjmeEmbn2j8T5ZA" class="w-64 h-80 object-cover mx-auto rounded-t-full border-4 border-gold shadow-2xl mb-6" alt="Fulan">
+                    <h2 class="text-4xl font-cursive text-burgundy mb-2">Fulan Maulana</h2>
+                    <p class="text-sm text-gray-500 uppercase tracking-widest">Putra ke-15 Bapak Suwiryo & Ibu Retno[cite: 1]</p>
+                </div>
+                <div class="text-center" data-aos="fade-left">
+                    <img src="https://drive.google.com/uc?export=view&id=1NtmC46CDoKrTPfmM9NSjCH91uoXKMI7G" class="w-64 h-80 object-cover mx-auto rounded-t-full border-4 border-gold shadow-2xl mb-6" alt="Fulani">
+                    <h2 class="text-4xl font-cursive text-burgundy mb-2">Fulani</h2>
+                    <p class="text-sm text-gray-500 uppercase tracking-widest">Putri ke-20 Bapak Cokro & Ibu Dewi[cite: 1]</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOKASI MAPS VALID -->
+        <section class="py-20 bg-royal text-white text-center">
+            <h2 class="text-4xl text-gold font-cursive mb-12">Waktu & Tempat</h2>
+            <div class="card-gold p-10 text-gray-800 max-w-lg mx-auto" data-aos="zoom-in">
+                <i class="fas fa-map-marker-alt text-burgundy text-4xl mb-4"></i>
+                <h3 class="text-2xl font-bold mb-2">Masjid Kubah Emas</h3>
+                <p class="text-sm mb-6 opacity-75 italic">Jl. Raya Meruyung, Kec. Limo, Kota Depok[cite: 1]</p>
+                <div class="border-y border-gold py-4 mb-6">
+                    <p class="font-bold">Minggu, 31 Mei 2026</p>
+                    <p>Akad: 09:00 WIB | Resepsi: 11:00 WIB[cite: 1]</p>
+                </div>
+                <a href="https://maps.app.goo.gl/oY2YF3GjM68P3YmS6" target="_blank" class="btn-royal px-10 py-3 rounded-lg text-xs font-bold inline-block">
+                    <i class="fas fa-directions mr-2"></i> PETUNJUK JALAN (MAPS)[cite: 1]
+                </a>
+            </div>
+        </section>
+
+        <!-- AMPLOP DIGITAL -->
+        <section class="py-20 bg-gray-50 text-center">
+            <h2 class="text-3xl text-burgundy mb-10 font-cursive">Kado Digital</h2>
+            <div class="flex flex-wrap justify-center gap-8 px-6 max-w-5xl mx-auto">
+                <div class="card-gold p-8 w-80" data-aos="fade-up">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/4c/CIMB_Niaga_logo.svg" class="h-8 mx-auto mb-6" alt="CIMB">
+                    <p class="font-black text-xl mb-1">665556655678884</p>
+                    <p class="text-xs text-gray-500 mb-6 uppercase">a.n Fulan Maulana[cite: 1]</p>
+                    <button onclick="copyRek('665556655678884')" class="btn-royal px-6 py-2 rounded-full text-[10px]">SALIN NO REKENING[cite: 1]</button>
+                </div>
+
+                <div class="card-gold p-8 w-80" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a0/Bank_Syariah_Indonesia_logo.svg" class="h-8 mx-auto mb-6" alt="BSI">
+                    <p class="font-black text-xl mb-1">66777889999</p>
+                    <p class="text-xs text-gray-500 mb-6 uppercase">a.n Fulani Maulani[cite: 1]</p>
+                    <button onclick="copyRek('66777889999')" class="btn-royal px-6 py-2 rounded-full text-[10px]">SALIN NO REKENING[cite: 1]</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="py-20 bg-royal text-white text-center">
+            <div data-aos="zoom-in">
+                <p class="mb-4 opacity-80">Terima kasih atas doa & kehadiran Anda</p>
+                <h2 class="text-5xl font-cursive text-gold">Fulan & Fulani</h2>
+                <p class="mt-12 text-[10px] tracking-widest opacity-30 uppercase">Digital Invitation by Gemini Exclusive[cite: 1]</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        const audio = document.getElementById('bgMusic');
+        const cover = document.getElementById('cover');
+        const main = document.getElementById('main-content');
+        const musicCtrl = document.getElementById('musicControl');
+        const musicIcon = document.getElementById('musicIcon');
+
+        function openInvitation() {
+            cover.style.transition = 'transform 1.5s cubic-bezier(0.87, 0, 0.13, 1)';
+            cover.style.transform = 'translateY(-100%)';
+            main.classList.remove('hidden');
+            musicCtrl.classList.remove('hidden');
+            
+            audio.volume = 0.5;
+            audio.play();
+            createPetals();
+            
+            setTimeout(() => { cover.style.display = 'none'; }, 1500);
+        }
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                musicIcon.className = 'fas fa-compact-disc fa-spin';
+            } else {
+                audio.pause();
+                musicIcon.className = 'fas fa-pause-circle';
+            }
+        }
+
+        function copyRek(text) {
+            navigator.clipboard.writeText(text);
+            Swal.fire({
+                icon: 'success',
+                title: 'Tersalin',
+                text: 'Nomor rekening telah disalin ke clipboard',[cite: 1]
+                confirmButtonColor: '#D4AF37'
+            });
+        }
+
+        function createPetals() {
+            const container = document.getElementById('petal-container');
+            for(let i=0; i<15; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.innerHTML = '🌸'; 
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.animationDuration = (Math.random() * 5 + 3) + 's';
+                petal.style.opacity = Math.random();
+                container.appendChild(petal);
+            }
+        }
+    </script>
+</body>
+</html>
